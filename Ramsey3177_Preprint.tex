@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\ind}{\mathbf 1}
+\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}
+\newcommand{\hd}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{2em}
+\title{Coupled Overlap Inequalities and a Candidate Improved Upper Bound for Diagonal Ramsey Numbers}
+% Replace the placeholder with the confirmed human author(s) before submission.
+\author{Author name to be confirmed}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We develop a two-reserve method for diagonal Ramsey numbers based on coupled overlap inequalities. At a maximal configuration, a common row exponent enables a reciprocal correction of the two row margins. This yields a nonlinear family of mixed moment inequalities and a strict separation from an earlier moment family. Combined with a computer-assisted scalar inequality and support profiles obtained by induction on host order, the argument gives the candidate bound $R(k,k)\le 3.177^k$ for all sufficiently large $k$. The finite numerical conditions are specified by rational certificates and verification programs accompanying the manuscript.
+\end{abstract}
+\noindent\textbf{Keywords:} diagonal Ramsey numbers; book method; coupled moments; computer-assisted proof.\\
+\textbf{MSC 2020:} 05D10, 05C55.
+
+Let $R(k,\ell)$ be the least order of a complete graph in which every red--blue edge coloring
+has a red $K_k$ or a blue $K_\ell$. All logarithms are natural.
+
+\hd{Proposed theorem} For all sufficiently large integers $k$, one has $R(k,k)\le 3.177^k$.
+
+Building on the book method [1,2] and weighted pair estimates [3,4], this argument grows two monochromatic cliques from a common set $X$. A color-$C$ step
+picks $j\in X$ and restricts both $X$ and its reserve $Y_C$ to the color-$C$ neighbors of $j$.
+The opposite reserve stays intact. We allow the two reserve sizes to enter the score with
+unequal exponents. A common row exponent still permits the transpose argument of
+Section 3. On a set carrying almost all the mass, we couple the two directions of
+a vertex pair by correcting the row margins to have constant product. This gives a family
+of nonlinear moment tests and a strict separation example in Section 4. The final argument
+allows both stopping times to be adverse, without assuming they are incompatible.
+
+\section{The score}
+Use either two colors with reserves, or just red with a reserve, and write $\mathcal C$ for this
+index set. All sets are nonempty and pairwise disjoint. Choose $\la_C>0$ summing to one,
+$0<p_C<c_C<1$, $w>0$, $0<\beta<1$. For large $\tau$ put
+\[
+ N=\frac{\beta\tau}{w|\mathcal C|},\qquad
+ s_C=\frac{Nw}{Nw-\la_C},\qquad
+ Nw(1-1/s_C)=\la_C .
+\]
+Let $h^C_{iy}$ indicate color $C$ on $iy$, $i\in X$, $y\in Y_C$. For nonnegative column
+vectors $v^C$ of $\ell^{s_C}$ norm one, set $b_{iC}=\sum_yv_y^C(h^C_{iy}-c_C)$. Define
+\[
+ \Psi=\left(|X|^w\prod_C|Y_C|^{\la_C}\right)^{1-1/\beta}
+ \max_v\left(\sum_{i\in X}\prod_C (b_{iC})_+^N\right)^{w/\beta}. \tag{1}
+\]
+Empty sets have score zero. Hölder gives $\Psi\le |X|^w\prod_C |Y_C|^{\la_C}$.
+If the color fractions of every row into the respective reserves are at least $d_C>c_C$,
+constant column vectors give
+\[
+ \Psi\ge |X|^w\prod_C |Y_C|^{\la_C}(d_C-c_C)^{Nw/\beta}. \tag{2}
+\]
+Before a step maximize over all subsets of all sets. The maximum exists by finiteness and
+compactness. At a positive maximum every column weight and every $b_{iC}$ is positive.
+Otherwise deleting that column or row strictly improves the size prefactor without decreasing
+the optimized sum. This argument uses $\beta<1$.
+
+\section{Perturbation and uniformity}
+At a maximizing configuration let $\alpha_i\propto\prod_C b_{iC}^N$ be a probability law.
+For a single reserve suppress the color index and define
+\[
+ \nu_y=v_y^s,\quad \kappa_i=b_i/\textstyle\sum_y v_y,\quad
+ S_y=\nu_y(\textstyle\sum_z v_z)/v_y,\quad
+ E_{iy}=\frac{h_{iy}-c}{\kappa_i S_y}-1.
+\]
+Each row of $E$ has $\nu$-mean zero. Stationarity in this column block and homogeneity
+give $\sum_i\alpha_i(h_{iy}-c)/b_i=v_y^{s-1}$, so every column has $\alpha$-mean zero.
+
+\hd{Trial inequality} Keep rows $L\subseteq X$. In each reserve choose $f_C\ge0$ of
+$\nu_C$-mean one and retain any subset containing its support. Use the trial column vector
+$vf/\|vf\|_s$. Dropping the gain in the size prefactor gives
+\[
+ \frac{\Psi_{\rm new}}{\Psi}\ge
+ \prod_C(\E_{\nu_C} f_C^{s_C})^{-Nw/(\beta s_C)}
+ \left[\E_\alpha\ind_L\prod_C(1+\E_{\nu_C}E^C_{iy}f_C(y))_+^N\right]^{w/\beta}. \tag{3}
+\]
+In particular, for a subset $T$ of a set $D$ with law $\pi$ equal to $\alpha$ or $\nu_C$,
+\[
+ \pi(T)\le(|T|/|D|)^{1-\beta}. \tag{4}
+\]
+Indeed, restore the size gain $(|T|/|D|)^{\gamma(1-1/\beta)}$, with $\gamma=w$ or $\la_C$.
+For rows the retained factor is $\alpha(T)^{w/\beta}$. For columns use
+$f=\ind_T/\nu(T)$ and Jensen on the row average. The norm factor is
+$\nu(T)^{\la_C/\beta}$ by the identity defining $s_C$. Apply maximality.
+
+For $z_y=|Y|\nu_y$, complements of singletons give $z_y\ge1-\beta$ and
+$\alpha_i\ge(1-\beta)/|X|$. Applying (4) to $z\ge e^u$ gives
+$\Pr_\nu(z\ge e^u)\le e^{-u(1-\beta)/\beta}$ for $u\ge0$. With $a=1-1/s$,
+$S_y=z_y^a\E_\nu z^{-a}$. Thus $S_y\ge1/2$ for large $\tau$ and
+$\|S-1\|_{L^2(\nu)}=O(\tau^{-1})$, by the exponential tail and $|e^x-1|\le |x|e^{|x|}$.
+Consequently $m_j=\E_\nu h_{jy}\ge c-O(\tau^{-1})\ge p$, since $\E_\nu h_{jy}/S_y=c+\kappa_j$.
+
+\hd{Tilts} Use $f=1+u(h_{jy}/m_j-1)$ for $-p/(1-p)<u\le1$. Define
+\[
+ U^C_{ji}=N\E_\nu[E_{iy}h_{jy}]/m_j,\qquad
+ D_p(u)=q\log(q/p)+(1-q)\log((1-q)/(1-p)),\quad q=p+u(1-p).
+\]
+Use $0\log0=0$. The row factor is $L_N(uU^C_{ji})=(1+uU^C_{ji}/N)_+^N$.
+The log cost of the norm after raising (3) to $\beta/w$ is
+$(N/s)\log\E_\nu f^s=(\la_C/w)D_{m_j}(u)+o(1)$ uniformly in $j$ by Taylor expansion
+of $f^s$ on a bounded range, including zero. $D_m(u)$ decreases weakly in $m$ by
+convexity of $x\log x$ for the two-point law of $f$ of mean one with one endpoint fixed.
+
+\section{A common pivot law and a transpose inequality}
+Fix $\beta$ and take $\tau\to\infty$. By maximality in (3), tilting one reserve at $1$ and
+at a fixed negative number bounds every fixed absolute moment of $U^C_{ji}$ under
+$i\sim\alpha$, uniformly in $j$. Indeed $L_N(x)\ge (1+x/d)^d$ for $x\ge0$ and $N\ge d$.
+The conditional mean is zero. If $|X|\ge\tau$, the diagonal has probability at most
+$\max_i\alpha_i\le |X|^{\beta-1}$ for any independent pivot law. Its contribution to fixed
+polynomial moments is $o(1)$ by Cauchy--Schwarz.
+
+\hd{Removing the shift} Give columns the inner product with weights $\nu_y S_y$, and
+put $e_i=(E_{iy})_y$, $b_y^*=(S_y-1)/S_y$, $r_j=\kappa_j/m_j$.
+Direct substitution yields
+\[
+ U^C_{ji}=r_j(N\langle e_i,e_j\rangle+\delta_i),\qquad
+ \delta_i=N\langle e_i,b^*\rangle .
+\]
+In (3) use all rows, all other blocks unchanged and $f=1+\eps(S-\E_\nu S)$.
+This is admissible near zero on both sides in each finite configuration. Maximality gives
+$\E_\alpha L_N(\eps\delta_i)\le (\E_\nu f^s)^{N/s}$. Values and first derivatives agree at
+zero. Comparing second derivatives gives
+\[
+ (1-1/N)\E_\alpha\delta_i^2\le N(s-1)\operatorname{Var}_\nu(S)=O(\tau^{-2}).
+\]
+
+\hd{Two reserves} Write $U=U^R,V=U^B$. Draw $i\sim\alpha$ and independently
+$j\sim\rho$, where $\rho_j=\alpha_j/(Z r_j^R r_j^B)$ with normalizer $Z$.
+Let $I$ retain indices where both shifts are at most $\tau^{-1/2}$ in modulus.
+Then $\alpha(I^c)=O(\tau^{-1})$ and $\rho(I^c)=o(1)$. Indeed the common $N$ gives
+$\rho_j\propto m_j^R m_j^B\alpha_j^{1-1/N}$. The sum of $\alpha_j^{1-1/N}$ over $I^c$ is at most
+$|X|^{1/N}\alpha(I^c)^{1-1/N}$ by Hölder, while its full sum is at least
+$|X|^{1/N}(1-\beta)^{1-1/N}$, and $p_Rp_B\le m_j^R m_j^B\le1$.
+
+On $I^2$ put $A_{ji}=Nr_j^R\langle e_i^R,e_j^R\rangle$ and define $B$ analogously for blue.
+Since $r_j^C\le1/p_C$, these differ from $U,V$ by $O(\tau^{-1/2})$. For every continuous
+test of at most cubic growth one may replace $(U,V)$ by $(A,B)$ restricted to $I^2$ up to
+$o(1)$ in expectation, by compact truncation and the uniform moments.
+
+The matrix $W_{ji}=\rho_j\alpha_i A_{ji}B_{ji}$ on $I$ is positive semidefinite. It is the Gram
+matrix of $N\alpha_i e_i^R\otimes e_i^B/\sqrt Z$. Thus $\E UV\ge-o(1)$ by summing its entries.
+Also $G_{ji}=\operatorname{sgn}(A_{ji})\sqrt{A_{ji}A_{ij}}$ and the analogous $H$ for $B$ are
+positive semidefinite by diagonal congruence.
+
+\section{Coupling the two directions of a pair}
+Assume two reserves and $c_R,c_B>.412$. The row law in (1) controls the product of the two
+row margins. We first turn this into an exact ordering statement on a restricted model.
+
+\hd{Reciprocal margins} From $I$ delete the indices with $|X|\alpha_i>e^{\sqrt N}$, and call
+the result $I_0$. The deleted fraction is at most $e^{-\sqrt N}$, so its $\alpha$-mass is at most
+$e^{-(1-\beta)\sqrt N}$ by (4). Its $\rho$-mass is $o(1)$ by the same Hölder argument as in
+Section 3. Put
+\[
+ D=\left(|X|^{-1}\sum_i(\kappa_i^R\kappa_i^B)^N\right)^{1/N}.
+\]
+Since $1-\beta\le |X|\alpha_i\le e^{\sqrt N}$ on $I_0$, uniformly there we have
+$\kappa_i^R\kappa_i^B/D=(|X|\alpha_i)^{1/N}=1+o(1)$. Define
+\[
+ \hat\kappa_i^R=\kappa_i^R,\qquad \hat\kappa_i^B=D/\kappa_i^R,\qquad
+ \hat m_i^C=c_C+\hat\kappa_i^C,\qquad
+ \hat r_i^C=\hat\kappa_i^C/\hat m_i^C .
+\]
+We have $\hat\kappa_i^C/\kappa_i^C=1+o(1)$ even if $D$ tends to zero. Section 2 gives
+$m_i^C=c_C+\kappa_i^C+O(\tau^{-1})$ since $S\ge1/2$ and $\|S-1\|_2=O(\tau^{-1})$.
+Hence $\hat m_i^C\in[c_C,1+o(1)]$ and $\hat r_i^C/r_i^C=1+o(1)$ uniformly.
+
+Replace $r$ by $\hat r$ in $A,B,G,H$, keeping all original vectors and inner products. On
+$I_0$ use the weights $\hat\rho_j=\alpha_j/(Z\hat r_j^R\hat r_j^B)$ with the original $Z$.
+They need no renormalization. We have $\hat\rho_j/\rho_j=1+o(1)$ and the exact identity
+\[
+ \hat\rho_j\alpha_i\hat A_{ji}\hat B_{ji}=\rho_j\alpha_i A_{ji}B_{ji}=W_{ji}.
+\]
+Thus $W$ restricted to $I_0$ and $\hat G,\hat H$ are positive semidefinite. For every continuous
+function $T$ of at most cubic growth, the truncation argument of Section 3 gives
+\[
+ \E T(U,V)=\sum_{i,j\in I_0}\hat\rho_j\alpha_i T(\hat A_{ji},\hat B_{ji})+o(1).
+\]
+Indeed the relative changes are uniformly small on bounded sets, and the fourth moments
+on the restricted set stay bounded.
+
+\hd{Reverse ordering} Write $(u,v)=(\hat A_{ji},\hat B_{ji})$ and
+$(u',v')=(\hat A_{ij},\hat B_{ij})$. Each coordinate keeps its sign. The map
+$x\mapsto x/(c_C+x)$ is increasing, and the two corrected margins have constant product.
+The absolute values in the two directions therefore satisfy
+\[
+ (|u|-|u'|)(|v|-|v'|)\le0,\qquad
+ \frac{|uv|}{|u'v'|}=\frac{\hat m_i^R\hat m_i^B}{\hat m_j^R\hat m_j^B}\in[2/5,5/2]
+ \quad(uv\ne0).
+\]
+For the ratio, at most one of the two factors exceeds one, and each is bounded above by
+$(1+o(1))/.412<5/2$. Interchanging the indices gives the lower bound.
+
+\hd{Coupled moment lemma} Let $b:[0,\infty)\to[0,\infty)$ be continuous, nondecreasing
+and of at most linear growth, and set $\gamma=.97$. Define a symmetric function
+$T_*(u,v)=uv\Phi(u,v)/2$, zero on the axes, by
+\[
+ \Phi(u,v)=
+ \begin{cases}
+ u+v & u,v>0,\\
+ -2\gamma\sqrt{|uv|} & u,v<0,\\
+ y^2-x^2-2(y-b(x))^2 & \{u,v\}=\{-x^2,y^2\},\quad x,y>0 .
+ \end{cases}
+\]
+For the original overlaps, with $W$ now restricted to $I_0$, we have
+\[
+ \E T_*(U,V)\ge \tfrac12\operatorname{tr}\big(W(\hat G+\hat H)\big)-o(1)
+ \ge-o(1). \tag{5}
+\]
+To prove this, pair the two directions. Where $W_{ji}>0$ it suffices that the average of
+$\Phi$ and $\Phi'$ be at least $\hat G_{ji}+\hat H_{ji}$. For $W_{ji}<0$ we require the reverse
+inequality. Zero entries contribute nothing.
+
+For two positive coordinates use the arithmetic--geometric mean inequality twice.
+For two negative coordinates write $p=|uv|$, $q=|u'v'|$. Then
+\[
+ \sqrt{|uu'|}+\sqrt{|vv'|}\ \ge\ 2(pq)^{1/4}
+ \ \ge\ \gamma(\sqrt p+\sqrt q).
+\]
+The last ratio $2(pq)^{1/4}/(\sqrt p+\sqrt q)$ is minimized at either endpoint of the
+allowed range of $p/q$, where it equals $2(5/2)^{1/4}/(1+\sqrt{5/2})>.97$.
+Negating both sides yields the required comparison.
+
+For opposite signs label the negative coordinate $-x^2$ and the positive one $y^2$ in
+both directions. By reverse ordering we can take $x\le x'$ and $y\ge y'$. Hence
+\[
+ 0\le y-y'\le (y-b(x))-(y'-b(x')),\qquad
+ (y-y')^2-(x-x')^2\le 2(y-b(x))^2+2(y'-b(x'))^2 .
+\]
+Rearranging gives $(\Phi+\Phi')/2\le yy'-xx'=\hat G_{ji}+\hat H_{ji}$.
+Summing proves the first inequality of (5). The second follows from nonnegativity
+of the trace of a product of positive semidefinite matrices.
+
+\hd{Choice for the certificate} We use $b(x)=\max(3/4,2x/5)$. The new freedom lets the
+positive coordinate in a mixed pair be tested against a level depending on the negative
+coordinate. In the negative quadrant the product ratio controls a geometric mean directly.
+In comparison with the earlier test family defined below, this permits a scalar estimate without a separate exponential penalty on $-(u+v)$.
+
+\hd{Separation from the earlier moment family} Consider the following probability law,
+swapping the two coordinates of the selected pair with probability $1/2$.
+\begin{center}
+\begin{tabular}{crrrr}\toprule
+Pair & $(-1/4,-1/4)$ & $(-1,-1)$ & $(-3/2,1/2)$ & $(0,1)$\\
+Probability & $20/39$ & $1/39$ & $3/39$ & $15/39$\\\bottomrule
+\end{tabular}
+\end{center}
+It satisfies $\E U=\E V=\E UV=0$. For comparison let $T_{a,d}=uv(f(u)+f(v))/2$
+where $f(z)=z$ except for two replacements. When both coordinates are negative put
+$f(-s)=s-4a\sqrt s+2a^2$ for $s>0$. When signs differ put
+$f(s)=4d\sqrt s-2d^2-s$ for $s>0$. This permits independent constants $a,d>0$
+in the earlier test family. Direct substitution gives
+\[
+ 39\E T_{a,d}=\tfrac92(a-13/18)^2+\tfrac94(d-1/\sqrt2)^2+13/144 .
+\]
+Thus every such expectation is at least $1/432$, whereas
+\[
+ \E T_*=\frac{23}{400}-\frac{9\sqrt2}{208}<0 .
+\]
+This example separates constraints on probability laws. No realization by a graph is needed.
+
+\hd{Scalar inequality} Fix $h=.38$. For either row below and all real $u,v$,
+\begin{align*}
+ &\min(e^{u+hv},e^{v+hu})+M(e^{t(u-v)}+e^{t(v-u)})\\
+ &\hspace{30mm}\ge A+B(u+v)+Cuv+2F T_*(u,v). \tag{6}
+\end{align*}
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$t$&$A$&$B$&$C$&$F$&$M$\\\midrule
+.90&.88930&.57194860&.71402624&.13874543&.00010069\\
+.68&.89030&.57101166&.70218682&.12604987&.00079362\\\bottomrule
+\end{tabular}
+\end{center}
+For $m=\max(|u|,|v|)\ge256$ and both coordinates nonpositive, the right side is at most
+$1-m/2+s^2-.19s^3$ with $s=\sqrt{|uv|}$. This is negative since $s^2-.19s^3\le
+4/(27\cdot .19^2)$. Otherwise $|\Phi|\le3m$ off the axes and the right side is at most
+$4m^3$. The left side is at least $e^{.38m}$ for nonnegative coordinates or $10^{-4}e^{.68m}$
+for opposite signs. Both dominate at 256 and increase relative to $m^3$ thereafter.
+
+On the compact square, \texttt{bernstein.py} checks $e^{u+hv}$ as the first term on all
+four sign choices with $u=\pm x^2,v=\pm y^2$, $0\le x,y\le16$. Symmetry gives the other
+orientation. Split mixed boxes at the negative coordinate's root $15/8$. For each exponential
+use $e^z\ge E(1+z-z_0)$, taking $z_0$ the lesser of the argument at the box center and
+its minimum plus $4/5$. The factor is positive. For $E$ take zero or the degree-35 Taylor
+sum at $z_0$ rounded down, using the nonnegative remainder. The difference is now bounded
+below by a polynomial of bidegree at most $(4,4)$. Its Bernstein basis is nonnegative and
+sums to one. Exact subdivision certifies all 31,725 and 31,875 coefficients respectively
+on the final rectangles as positive.
+\section{A two-color step and the global bound}
+Take $w=.34$. Split $[.41225,.58775]$ into 702 bins of width $1/4000$. For bin $i$,
+$1649\le i\le2350$, put
+\[
+ p_R=i/4000-10^{-6},\quad p_B=(3999-i)/4000-10^{-6},\quad c_C=p_C+2.5\cdot10^{-7}.
+\]
+Write $\bar C$ for the other color. Set
+$\la_C=.5+1.5(p_C-p_{\bar C})$, $z_C=.5+.7(p_{\bar C}-p_C)$.
+Both pairs are positive and sum to one. Use $t=.90$ if $\min p_C\ge.474$ and $.68$ otherwise.
+Then $t<p_C/(1-p_C)$. With the coefficients of (6) and $d_C(u)=\la_C D_{p_C}(u)/w$, set
+\begin{align*}
+ J&=A-M\sum_C e^{d_C(-t)+d_{\bar C}(t)},\\
+ a_C&=-\la_C\log p_C+\la_{\bar C}D_{p_{\bar C}}(h)+w\log(1/(Jz_C))+.00001.
+\end{align*}
+\hd{Step lemma} For fixed $\beta<1$ sufficiently close to one and sufficiently large $\tau$,
+a positive maximal configuration with $|X|\ge\tau$ has a step retaining at least
+$e^{-a_C}\Psi$ in its color. Indeed, under joint failure, (3) with rows the color-$C$
+neighbors and tilts $1,h$ on the active and inactive reserves bounds the corresponding
+expectation of $\ind_C L_N(U^C)L_N(hU^{\bar C})$ by
+\[
+ \exp\{(-\beta a_C-\la_C\log p_C+\la_{\bar C}D_{p_{\bar C}}(h))/w\}+o(1).
+\]
+At $\beta=1$ the two leading terms sum to $Je^{-.00001/w}<J$, so retain strict slack
+for fixed $\beta<1$. Add the two all-row tests with tilts $(-t,t),(t,-t)$
+and multipliers $M,M$. By maximality their total is at most $A-J+o(1)$.
+But on compact sets off the diagonal, the integrand dominates the right side of (6) up
+to $o(1)$ by uniform convergence of $L_N$. Elsewhere it is nonnegative. Truncate first,
+then let the cutoff grow using the moment bounds, zero means, $\E UV\ge-o(1)$ and (5).
+The lower limit is at least $A$, a contradiction.
+
+\hd{Degree reduction} Put $L_*=1.15591$. Suppose a coloring of order $n\ge e^{L_* k}$
+avoids a monochromatic $K_k$. Section 7 bounds every induced subgraph of color density
+at least $.5875$ by $Qe^{1.1557604749k}$ vertices, for a fixed $Q$. At least $\eta n$
+vertices, $\eta=10^{-5}$, have red degree divided by $n-1$ in the binned interval.
+Otherwise let $a,b$ count the remaining vertices preferring red and blue. Their total
+preferred degree exceeds $.58775(1-\eta)n(n-1)$. Each class of size at least $\eta n$
+has internal preferred density below $.5875$ for large $k$. Counting the smaller classes,
+the $ab$ crossing edges and the omitted vertices gives an upper bound
+$.5875(a^2+b^2)+ab+(2\eta^2+\eta)n^2$, a contradiction.
+\section{Stopping times and a one-reserve lemma}
+A bin contains at least $\eta n/702$ vertices. Assign every vertex independently to one of
+three equally likely classes. Take the binned vertices in the first class for $X$ and the other
+two classes for $Y_R,Y_B$. A binomial concentration bound and a union bound give a split
+with all three sizes linear in $n$ and each row fraction at least $p_C+5\cdot10^{-7}$.
+Fix $\beta,\tau$ as in the step lemma. By (2), $\Psi\ge c_0 n^{1+w}$ for a constant $c_0>0$.
+
+Use the unconditional bound $Q\exp(kG(\ell/k))$ from Section 7 and set
+\[
+ K_a(r)=\sup_{0<z\le1}\{a(1-z)+zG(r/z)\}=a+r\sup_{u\ge r}(G(u)-a)/u.
+\]
+After $i_C$ steps of color $C$, the chosen vertices of that color form a clique with
+$X,Y_C$ among its common neighbors. Hence $|Y_C|\le Q\exp((k-i_C)G(k/(k-i_C)))$
+by color exchange if necessary. Remaximizing between steps and comparing the lower
+and upper bounds on $\Psi$ gives, as long as both $i_C<k$,
+\[
+ w\log |X|\ge \log(c_0/Q)+(1+w)k\left[L_*-\frac{\sum_C\la_C K_{a_C/\la_C}(1)}{1+w}\right]. \tag{7}
+\]
+The finite checks in Section 8 give a positive gap in every bin. Thus $|X|>\tau$ for large
+$k$ until one clique reaches $k$, a contradiction. Since $L_*<\log(3.177)$, taking
+$n=\lceil e^{L_* k}\rceil$ gives the proposed bound for sufficiently large $k$.
+
+\hd{Single reserve} For the supporting estimates use red only, $\la_R=1$, allowing $w$ to
+vary. Blue steps keep $Y$ and take blue neighbors in $X$. Fix $0<q<1$, $v>1$,
+$u=p(v-1)$, $s'=u/(1+u)$ and $I=pv\log(v)/(1+u)-\log(1+u)=D_p(s')$. Choose
+\[
+ a>-\log p-w\log(1-q)+wq/u,\qquad
+ b>-\log q-(1-q)/(1+u)+I/w . \tag{8}
+\]
+For $\beta$ near one and $\tau$ large, a positive maximum with $|X|\ge\tau$ admits a red
+step retaining $e^{-a}$ or a blue step retaining $e^{-wb}$ as a fraction of the score.
+Indeed, joint failure gives from (3), at each pivot,
+\[
+ \E_\alpha\ind_R L_N(U)\le e^{(-\beta a-\log p)/w}+o(1),\qquad
+ \E_\alpha\ind_B L_N(s'U)\le e^{-\beta b+I/w}+o(1).
+\]
+Put $x=-q/u$, $y=(1-q)/u$, $m=e^x/(s'e^{s'y})$.
+The functions $e^z,m e^{s'z}$ share a tangent $e^x(1+z-x)$ at $x,y$ respectively.
+Adding the inequalities with weights $1,m$ gives lower limit at least $e^x(1-x)$ by
+compact truncation, the zero mean and the diagonal estimate. At $\beta=1$ the upper
+bound is strictly below $(1-q)e^x+mq e^{s'y}=e^x(1-x)$ by (8), and the gap persists.
+
+\section{Support profiles by induction on host order}
+For $r=\ell/k$ let $G(r)$ be an unconditional exponent and $H_d(r)$ an exponent requiring
+red density at least $d$. Each bounds the order of a graph avoiding red $K_k$ and blue
+$K_\ell$ by $Q$ times the exponential of $k$ times that exponent. On the finite grid the
+profiles are affine on each closed cell with separate values at shared endpoints. Prove
+both values, using the smaller available $G$ when applying the result. Outside the grid use
+$E(r)=\log(1+r)+r\log(1+1/r)$, from the binomial Ramsey bound. Tangents to the
+concave $E$ also suffice. At each order first prove all conditional bounds from smaller
+orders. Then use entropy or $G(r)\ge\max\{H_d(r),rH_{1-d}(1/r)\}$ by exchanging colors.
+
+\hd{Terminal estimate} In a proper pair $X,Y$ with each set of smaller order, assume no
+red $K_k$ in the union, no blue $K_\ell$ in $Y$ and no blue $K_{t_0}$ in $X$. For the
+one-reserve score, (8) implies
+\[
+ \Psi(X,Y)\le \tau^w Q\exp\{kK_a(r)+wbt_0\}. \tag{9}
+\]
+Otherwise, after $i<k$ red and $j<t_0$ blue steps the score is still greater than
+$\tau^w |Y|$, since $|Y|\le Q\exp((k-i)G(\ell/(k-i)))$ by smaller order and
+$ai+(k-i)G(\ell/(k-i))\le kK_a(r)$. Thus $|X|>\tau$. Section 6 continues the steps
+until a forbidden clique forms. The blue clique needs common neighbors only in $X$.
+
+\hd{Preliminary blue steps} If red density is at least $d$, take $p<c<d_0<d$.
+A balanced partition has expected cross density at least $d$. In one attaining this,
+keep the rows of red fraction at least $d_0$ into the other part $Y$. These form $X$ of
+relative size at least $(d-d_0)/(1-d_0)$ in the first part. For a prescribed decreasing
+path from $r$ to $\theta>0$ with piecewise constant thresholds $d(x)$ put
+\[
+ M(x)=\int_x^r -\log(1-d(y))\,dy,\qquad P=\max_{\rm pieces}\sup_{x\ \rm in\ piece}
+ (M(x)+H_{d(x)}(x)).
+\]
+Use both values at joints. For an empty path take $\theta=r$, $P=0$. It suffices to check
+\[
+ H_d(r)>\max\left\{P,\frac{K_a(r)+w(M(\theta)+b\theta)}{1+w}\right\} \tag{10}
+\]
+with uniform slack $\eps>0$. If $n>Qe^{kH_d(r)}$, at remaining blue target $j$ in $X$,
+$x=j/k$, its order exceeds $Qe^{kH_{d(x)}(x)}$. Thus the smaller-host bound forces red
+density below $d(x)$ and an average-degree blue step keeps at least $(1-d(x))(|X|-1)$.
+Indeed each prefix retains $n\exp(-kM(x)-O(1))$ or more. This follows inductively
+from the bounded Riemann sum error and (10), which keeps $|X|>e^{k\eps/2}$ before
+each step, so the total extra logarithmic loss is $o(1)$. At $t_0=\lceil k\theta\rceil$
+the row condition persists. By (2) the score is at least
+$n^{1+w}\exp(-wkM(\theta)-O(1))$, contradicting (9). The finite controls and bounded
+ratios allow uniform thresholds. Increase $Q\ge1$ in advance to cover small target pairs.
+\section{Certificate and scope of the numerical bound}
+\hd{Endpoints} On a cell $[l,r]$, for $l\le x\le r$, the quotient $(G(u)-a)/u$ on
+the cell is monotone. Thus $K_a(x)\le\max(G_{\rm cell}(x),a+xS)$ with
+$S=\sup_{u\ge r}(G(u)-a)/u$ using both prices at joints. The maximum is convex and
+bounded by its endpoint chord. For the entropy tail beyond $R$, the derivative of
+$(E(u)-a)/u$ is $(a-\log(1+u))/u^2$. Use the value at $R$ for $a\le\log(1+R)$,
+and $-\log(1-e^{-a})$ otherwise. The reciprocal cells match, so the color-exchanged
+term in Section 7 is affine on each cell.
+
+Paths start at the right endpoint. For start $x$ drop the prefix above $x$. Both the peak
+and terminal cost in (10) decrease by at least $s_*(r-x)$, where $s_*$ is the smallest
+charged slope in the first cell, capped by $b$ if $\theta>l$. For $x<\theta$ use an empty
+path. Its cost $bx$ is covered since $M(\theta)\ge s_*(r-\theta)$ and $b\ge s_*$.
+This proves the endpoint reduction. The checker rounds slopes upward before both
+integration and prefix removal, and rounds the amount removed downward.
+
+\hd{Reproduction} Run \texttt{bernstein.py} and \texttt{verify.py} with Python 3.10+ and assertions enabled. The file
+\texttt{finer.dat} has 512 ratio cells, 10,950 conditional entries and 854,966 path segments.
+The support calculation uses $d=j/400$, $p=d-10^{-14}$ and strict upper bounds
+in (8). Logarithms use range reduction and the odd atanh series through degree 89 with
+outward rounding. Floating exponential proposals are bracketed using rational log
+comparisons. See \texttt{replay.py} for a separate check at all local path knots in (10).
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Largest exponents by branch & Log bound (rounded up)& Base (rounded up)\\\midrule
+Central bins, $t=.90$ & 1.155874586&3.176801\\
+Outer bins, $t=.68$ & 1.154972957&3.173938\\
+Density $235/400$, cell 255, right end &1.155760475&3.176439\\\bottomrule
+\end{tabular}
+\end{center}
+\hd{A limitation of (7)} For a central bin containing $1/2$, both $p_C\le1/2$.
+Keep (6), the double-endpoint convention and $h=.38$. Allow all positive $w,\la_C,z_C$
+subject to the two sum constraints. Put $d=D_{1/2}(t)$ and $\sigma=2M$.
+Since $J\le A-\sigma\exp(d/w)$ and $z_Rz_B\le1/4$,
+\[
+ a_R+a_B\ge\log2+D_{1/2}(h)+2w\log(2/A)+2(\sigma/A)e^{v}(d+(1-v)w)
+\]
+for any $v$, by $-\log(1-x)\ge x$ and the exponential tangent. Each retained endpoint
+$(r,g)$ bounds the numerator of the fraction in (7) below by
+$(1-1/r)(a_R+a_B)+g/r$. Mix right endpoints 334 and 335 (zero-based) with weights
+$.07435,.92565$ for $t=.90$ and $.04679,.95321$ for $.68$, taking $v=1.455,.7455$ respectively.
+In both cases the constant and linear coefficients exceed $\log(3.1751)$, as checked in
+\texttt{floor\_check.py}. This limits the fixed formula for every $w>0$.
+
+\section{Verification notes and provenance}
+\hd{What changed} An earlier working draft controlled the two coordinates of a
+transposed pair separately. Section 4 exploits a restriction on their simultaneous change.
+The same product in the row law that permits the common pivot also makes the corrected
+margins reciprocal. The scalar estimate now needs only two auxiliary exponentials.
+The support profile witness is unchanged. Its SHA-256 digest appears below.
+
+\hd{Why the two suprema remain} A rule depending only on the counts of red and blue
+steps cannot discard a pair of interior counts on grounds of order alone. For any prescribed
+word with at most $k-2$ letters of each color, take one vertex per letter and a last vertex.
+Color each edge by the earlier letter. Every clique of a given color has all but its last
+vertex labeled with that color, and hence has size at most $k-1$. The prescribed sequence
+of neighborhood restrictions is legal on this ordered set. This example addresses only
+the order of colors. It does not impose maximality of (1) or large reserve sizes. Any
+exclusion of simultaneous worst cases would need more information about the graph.
+
+\hd{Data format} The first line of \texttt{finer.dat} records the number of cells, the density
+denominator, a diagonal index and the number of conditional entries. Line two lists the
+upper half of the ratio grid, including 1, scaled by $10^{11}$. Reciprocation gives the lower
+half. Each unconditional record gives a density index and two endpoint values scaled
+by $10^{10}$. A conditional record begins with cell and density indices and two values
+on the same scale. An empty payload selects the entropy tangent. Otherwise the payload
+gives $w,q,v$ scaled by $10^{12}$, a search hint, the segment count, then pairs of density
+index and lower endpoint in units of $10^{-11}$ of the local cell. Paths descend from the
+right endpoint, moving one cell left on reaching a cell boundary.
+\begin{center}\small\ttfamily
+725327f1df4a68f6903f72a3874b887344e278db50eeddb57151cdab4102f622
+\end{center}
+\hd{Scope} The scripts check inequalities for fixed inputs. The perturbation, limiting
+and host-induction arguments are supplied in the text. This working draft has not
+undergone external peer review or formal verification.
+
+\hd{AI assistance and reproducibility} AI systems substantially assisted the development of the argument, numerical certificates, and manuscript. The accompanying ancillary files contain the original verification programs and fixed numerical data. This version is prepared for author review before public submission.
+
+\hd{References}
+\small
+\par [1] M. Campos, S. Griffiths, R. Morris and J. Sahasrabudhe. \emph{An exponential improvement
+for diagonal Ramsey}. Annals of Mathematics 203 (2026), 869--932. \href{https://doi.org/10.4007/annals.2026.203.3.4}{doi:10.4007/annals.2026.203.3.4}.
+\par [2] P. Balister et al. \emph{Upper bounds for multicolour Ramsey numbers}. arXiv:2410.17197.
+See especially Lemma 3.2 for mixed Gram moments with independent identically distributed inputs.
+\par [3] G. Chen, Q. Fan and C. Wang. \emph{A new upper bound for diagonal Ramsey numbers
+$R(n,n)$}. arXiv:2612.04894.
+\par [4] Z. Zhao, W. Booth-Clibborn and C. Schwahn. \emph{A $(3.49\ldots)^k$ bound for diagonal
+Ramsey numbers}. Proof and Lean repository, 2026. \url{https://github.com/w2ll2am/diagonal-ramsey}.
+\par \emph{Working-draft provenance.} Earlier unpublished drafts entitled \emph{Two monochromatic reserves and a common pivot}, \emph{A transpose-cubic pivot for Two Reserves}, and \emph{Unequal reserves and joint tilts for diagonal Ramsey numbers} (December 2026) developed the common pivot, transpose test, unequal exponents, and joint exponential tests. The definitions and arguments used for the present candidate bound are given in this manuscript and its accompanying certificate.
+\end{document}
