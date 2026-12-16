@@ -1,4 +1,18 @@
-# Coupled Overlap Inequalities for Diagonal Ramsey Numbers
+# Diagonal Ramsey Numbers | 对角拉姆齐数（对角拉姆塞数）
+
+## Latest research update: candidate upper bound 3.093152
+
+For the two-colour diagonal Ramsey number $R(k,k)$, the candidate argument gives $R(k,k) \le \lfloor 3.093152^k\rfloor$ for sufficiently large $k$.
+
+**[Read the 3.093152 update](updates/3.093152/README.md) · [Download the proof and exact-arithmetic certificates](updates/3.093152/Ramsey3093152-Public.zip)**
+
+**Status:** The finite certificates passed two independent internal replays. The full proof has not undergone external peer review or complete Lean formalization.
+
+**中文：** 3.093152 是本仓库最新的对角拉姆齐数候选上界。上方链接可查看推导说明、下载证明和精确复算材料。下方保留原 3.177 稿及其复算材料。
+
+---
+
+## Original 3.177 manuscript: Coupled Overlap Inequalities for Diagonal Ramsey Numbers
 
 **A candidate 3.177 bound: manuscript and computational materials**\
 **Manuscript version:** 15 December 2026
